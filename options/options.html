@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Collector - 設定</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --bg: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 4px;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .status {
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+
+        .status.connected {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status.disconnected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .toggle-group:last-child {
+            border-bottom: none;
+        }
+
+        .toggle {
+            position: relative;
+            width: 48px;
+            height: 26px;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #cbd5e1;
+            border-radius: 26px;
+            transition: 0.3s;
+        }
+
+        .toggle-slider:before {
+            content: "";
+            position: absolute;
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .toggle input:checked+.toggle-slider {
+            background: var(--primary);
+        }
+
+        .toggle input:checked+.toggle-slider:before {
+            transform: translateX(22px);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ 設定</h1>
+            <p>配置 Content Collector 的連接和偏好設定</p>
+        </header>
+
+        <!-- Notion Settings -->
+        <div class="card">
+            <h2>📓 Notion 整合</h2>
+            <div id="notionStatus" class="status disconnected">未連接</div>
+
+            <div class="form-group">
+                <label for="notionToken">API Token</label>
+                <input type="password" id="notionToken" placeholder="secret_xxx...">
+                <small>從 <a href="https://www.notion.so/my-integrations" target="_blank">Notion Integrations</a>
+                    取得</small>
+            </div>
+
+            <div class="form-group">
+                <label for="notionDatabase">Database ID</label>
+                <input type="text" id="notionDatabase" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx">
+                <small>從 Database 網址複製 ID</small>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" id="saveNotion">儲存設定</button>
+                <button class="btn" id="testNotion">測試連接</button>
+            </div>
+        </div>
+
+        <!-- Google Sheets Settings -->
+        <div class="card">
+            <h2>📊 Google Sheets 整合</h2>
+            <div id="sheetsStatus" class="status disconnected">未連接</div>
+
+            <div class="form-group">
+                <label for="sheetsId">Spreadsheet ID</label>
+                <input type="text" id="sheetsId" placeholder="1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms">
+                <small>從試算表網址複製 ID</small>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" id="authSheets">連接 Google 帳戶</button>
+            </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="card">
+            <h2>🎛️ 偏好設定</h2>
+
+            <div class="toggle-group">
+                <div>
+                    <strong>自動同步</strong>
+                    <small style="display:block;color:var(--text-muted)">收集內容後自動同步</small>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="autoSync">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-group">
+                <div>
+                    <strong>收集通知</strong>
+                    <small style="display:block;color:var(--text-muted)">顯示收集成功通知</small>
+                </div>
+                <label class="toggle">
+                    <input type="checkbox" id="showNotifications" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Data Management -->
+        <div class="card">
+            <h2>🗃️ 資料管理</h2>
+            <p style="color:var(--text-muted);margin-bottom:16px">已收集 <strong id="itemCount">0</strong> 筆資料</p>
+            <div class="btn-group">
+                <button class="btn" id="exportData">匯出資料</button>
+                <button class="btn btn-danger" id="clearData">清除所有資料</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

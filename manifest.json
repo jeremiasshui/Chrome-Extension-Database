@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Content Collector - Database",
+  "version": "1.0.0",
+  "description": "收集網頁內容並同步到 Notion 和 Google Sheets",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.notion.com/*",
+    "https://sheets.googleapis.com/*",
+    "https://*.facebook.com/*",
+    "https://*.instagram.com/*",
+    "https://*.threads.net/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.facebook.com/*"],
+      "js": ["content/facebook.js"]
+    },
+    {
+      "matches": ["https://*.instagram.com/*"],
+      "js": ["content/instagram.js"]
+    },
+    {
+      "matches": ["https://*.threads.net/*"],
+      "js": ["content/threads.js"]
+    }
+  ],
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}

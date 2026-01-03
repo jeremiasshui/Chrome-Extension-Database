@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=400">
+  <title>Content Collector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>📦 Content Collector</h1>
+      <span class="version">v1.0.0</span>
+    </header>
+
+    <!-- Quick Actions -->
+    <section class="quick-actions">
+      <button id="collectBtn" class="btn btn-primary">
+        <span class="icon">📥</span>
+        收集此頁面
+      </button>
+      <button id="syncBtn" class="btn btn-secondary">
+        <span class="icon">🔄</span>
+        同步全部
+      </button>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="stat-item">
+        <span class="stat-value" id="totalCount">0</span>
+        <span class="stat-label">已收集</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="pendingCount">0</span>
+        <span class="stat-label">待同步</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="syncedCount">0</span>
+        <span class="stat-label">已同步</span>
+      </div>
+    </section>
+
+    <!-- Recent Items -->
+    <section class="recent">
+      <h3>最近收集</h3>
+      <ul id="recentList" class="item-list">
+        <li class="empty-state">尚無收集內容</li>
+      </ul>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <button id="viewAllBtn" class="btn-text">查看全部</button>
+      <button id="settingsBtn" class="btn-text">⚙️ 設定</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
